@@ -1,0 +1,439 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-crimson);
+  --color-wiki-blue: #0645ad;
+  --color-wiki-blue-hover: #0b0080;
+  --color-wiki-blue-visited: #0b0080;
+  --color-wiki-border: #c8ccd1;
+  --color-wiki-bg: #f8f9fa;
+  --color-wiki-header-bg: #eaecf0;
+  --color-wiki-infobox-header: #cedff2;
+  --color-wiki-link: #0645ad;
+  /* OpenClaw accents */
+  --color-claw-red: #ff4438;
+  --color-claw-orange: #ff7849;
+  --color-claw-dark: #0a0a0f;
+  --color-claw-dark-2: #14141c;
+  --color-claw-dark-3: #1c1c28;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: #202122;
+  font-size: 16px;
+  line-height: 1.65;
+  font-feature-settings: "kern", "liga", "calt";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent horizontal overflow on mobile */
+body, main {
+  overflow-x: hidden;
+}
+
+/* Use serif for any element with .font-serif (Tailwind handles this) and our custom heading class */
+.font-serif-display {
+  font-family: var(--font-serif), 'Linux Libertine', Georgia, Times, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* Wikipedia-style links */
+a.wiki-link {
+  color: var(--color-wiki-blue);
+  text-decoration: none;
+}
+a.wiki-link:hover {
+  text-decoration: underline;
+}
+
+/* Wikipedia portal boxes */
+.wiki-box {
+  border: 1px solid var(--color-wiki-border);
+  background: #fff;
+  margin-bottom: 1rem;
+}
+.wiki-box-header {
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  border-bottom: 1px solid var(--color-wiki-border);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.wiki-box-body {
+  padding: 1rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+/* Wikipedia infobox */
+.wiki-infobox {
+  border: 1px solid var(--color-wiki-border);
+  background: #ffffff;
+  width: 100%;
+  font-size: 0.95rem;
+  margin: 0 0 1.25rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+@media (min-width: 768px) {
+  .wiki-infobox {
+    width: 320px;
+    float: right;
+    margin: 0 0 1rem 1.5rem;
+  }
+}
+.wiki-infobox-header {
+  background: linear-gradient(180deg, #ffe4e0 0%, #ffd0c8 100%);
+  border-bottom: 1px solid #f0c4bc;
+  text-align: center;
+  padding: 0.85rem 0.6rem;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #1a1a1a;
+  font-family: var(--font-serif), Georgia, serif;
+}
+.wiki-infobox-subheader {
+  background: #fff5f3;
+  text-align: center;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #7c5550;
+  border-bottom: 1px solid #f0e0dc;
+}
+.wiki-infobox table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.wiki-infobox th {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.85rem;
+  color: #54595d;
+  font-weight: 600;
+  width: 36%;
+  border-top: 1px solid #eaecf0;
+  background: #fafbfc;
+  font-size: 0.88rem;
+}
+.wiki-infobox td {
+  padding: 0.55rem 0.85rem;
+  border-top: 1px solid #eaecf0;
+}
+.wiki-infobox tbody tr:first-child th,
+.wiki-infobox tbody tr:first-child td {
+  border-top: none;
+}
+
+/* Wikipedia section headings */
+.wiki-heading {
+  border-bottom: 1px solid var(--color-wiki-border);
+  padding-bottom: 0.3rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif), 'Linux Libertine', Georgia, Times, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #1a1a1a;
+}
+.wiki-heading-2 {
+  font-size: 1.65rem;
+}
+.wiki-heading-3 {
+  font-size: 1.3rem;
+  border-bottom: none;
+}
+
+/* Wikipedia table of contents */
+.wiki-toc {
+  display: inline-block;
+  max-width: 100%;
+  border: 1px solid var(--color-wiki-border);
+  background: #fafbfc;
+  padding: 0.85rem 1.25rem 0.85rem 0.9rem;
+  margin: 0.5rem 0 1.25rem 0;
+  font-size: 0.92rem;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+@media (min-width: 640px) {
+  .wiki-toc {
+    padding: 1rem 1.75rem 1rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+.wiki-toc-title {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  color: #54595d;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.wiki-toc ol {
+  counter-reset: section;
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.wiki-toc > ol > li {
+  counter-increment: section;
+  margin: 0.25rem 0;
+}
+.wiki-toc > ol > li::before {
+  content: counter(section) " ";
+  color: #54595d;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Category list items */
+.wiki-catlist li {
+  padding: 0.2rem 0;
+}
+
+/* Hatnote */
+.wiki-hatnote {
+  font-style: italic;
+  color: #54595d;
+  padding-left: 1.6em;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  border-left: 3px solid #eaecf0;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  margin-left: 0.25rem;
+}
+
+/* ===== OpenClaw-inspired dark hero ===== */
+.claw-hero {
+  background: radial-gradient(ellipse 1200px 700px at 50% 0%, #2a1828 0%, #15101e 30%, #0a0a12 65%, #050507 100%);
+  position: relative;
+  overflow: hidden;
+}
+.claw-hero::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1000px;
+  height: 700px;
+  background: radial-gradient(ellipse, rgba(255, 68, 56, 0.22) 0%, rgba(255, 100, 60, 0.08) 25%, transparent 60%);
+  pointer-events: none;
+  filter: blur(20px);
+}
+.claw-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at center 30%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center 30%, black 20%, transparent 75%);
+}
+
+/* Stars/particles overlay */
+.claw-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1px 1px at 88% 25%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 65% 12%, rgba(255, 200, 180, 0.6), transparent),
+    radial-gradient(1px 1px at 22% 60%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 78% 70%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 45% 85%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 35% 35%, rgba(255, 200, 180, 0.5), transparent),
+    radial-gradient(1px 1px at 55% 50%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 92% 55%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 8% 80%, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* Dark mode card */
+.claw-dark-card {
+  background: rgba(28, 28, 40, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+}
+
+/* Accent button */
+.claw-btn {
+  background: linear-gradient(180deg, #ff5a4a 0%, #ff4438 100%);
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 1.1rem;
+  border-radius: 7px;
+  border: 1px solid #c41e1e;
+  box-shadow: 0 2px 8px rgba(255, 68, 56, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.claw-btn:hover {
+  background: linear-gradient(180deg, #ff6b5a 0%, #ff5247 100%);
+  box-shadow: 0 6px 18px rgba(255, 68, 56, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Terminal */
+.claw-terminal {
+  background: #0d0d12;
+  border: 1px solid #2a2a35;
+  border-radius: 10px;
+  padding: 1.1rem 1.35rem;
+  font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+  color: #e8e8ec;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  overflow-x: auto;
+  position: relative;
+}
+.claw-terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #2a2a35;
+}
+.claw-terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+/* Section accent */
+.wiki-section-accent {
+  height: 3px;
+  background: linear-gradient(90deg, #ff4438 0%, #ff7849 12%, transparent 35%);
+  margin: 0 0 1.5rem 0;
+  border-radius: 2px;
+}
+
+/* Modernized wiki box */
+.wiki-box-modern {
+  border: 1px solid #e1e4e8;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+.wiki-box-modern:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.03);
+  transform: translateY(-1px);
+}
+.wiki-box-modern .wiki-box-header {
+  border-bottom: 1px solid #eaecf0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+/* Animated subtle pulse for logo glow */
+@keyframes logo-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 50px rgba(255, 68, 56, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 80px rgba(255, 68, 56, 0.65));
+  }
+}
+.logo-glow {
+  animation: logo-pulse 4s ease-in-out infinite;
+}
+
+/* Stat card on light bg */
+.stat-card {
+  background: linear-gradient(180deg, #ffffff 0%, #fafbfc 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4438, #ff7849);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.stat-card:hover {
+  border-color: #d4d7da;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transform: translateY(-2px);
+}
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+/* Category pill */
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid #e1e4e8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #54595d;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+.cat-pill:hover {
+  border-color: #ff4438;
+  color: #ff4438;
+  background: #fff5f3;
+}
+
+/* Better link colors for prose */
+.prose-wiki a {
+  color: #0645ad;
+  text-decoration: none;
+}
+.prose-wiki a:hover {
+  text-decoration: underline;
+}

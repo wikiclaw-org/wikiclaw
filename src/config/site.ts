@@ -1,0 +1,32 @@
+export const siteConfig = {
+  name: "WikiClaw",
+  shortName: "WikiClaw",
+  description:
+    "The free encyclopedia for the OpenClaw AI agent ecosystem. Browse 199+ agents, 5,400+ skills, plugins, and integrations.",
+  tagline: "The OpenClaw Encyclopedia",
+  url: "https://wikiclaw.dev",
+  ogImage: "/og.png",
+  keywords: [
+    "OpenClaw",
+    "AI agents",
+    "agent framework",
+    "ClawHub",
+    "AI assistants",
+    "wiki",
+    "encyclopedia",
+    "open source AI",
+    "agent templates",
+    "SOUL.md",
+  ],
+  authors: [{ name: "WikiClaw Contributors" }],
+  creator: "WikiClaw Community",
+  links: {
+    openClaw: "https://openclaw.ai",
+    openClawGithub: "https://github.com/openclaw/openclaw",
+    docs: "https://docs.openclaw.ai",
+    clawHub: "https://github.com/openclaw/clawhub",
+    repo: "https://github.com/wikiclaw-org/wikiclaw",
+    twitter: "https://x.com/allankjensen",
+    twitterHandle: "@allankjensen",
+  },
+};
