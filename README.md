@@ -6,7 +6,7 @@
 
 A Wikipedia-style wiki documenting **199+ production-ready agents**, **5,400+ skills**, plugins, and integrations from the OpenClaw community — all in one beautifully designed, lightning-fast site.
 
-[**Live demo →**](https://wikiclaw.dev) &nbsp;·&nbsp; [**GitHub**](https://github.com/wikiclaw-org/wikiclaw) &nbsp;·&nbsp; [**Follow on X**](https://x.com/allankjensen) &nbsp;·&nbsp; [**Report issue**](https://github.com/wikiclaw-org/wikiclaw/issues)
+[**Live demo →**](https://wikiclaw.dev) &nbsp;·&nbsp; [**GitHub**](https://github.com/wikiclaw-org/wikiclaw) &nbsp;·&nbsp; [**Follow on X**](https://x.com/eyishazyer) &nbsp;·&nbsp; [**Report issue**](https://github.com/wikiclaw-org/wikiclaw/issues)
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript)
